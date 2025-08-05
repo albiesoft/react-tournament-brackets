@@ -1,0 +1,84 @@
+[17:56:49.923] [DEBUG] Extracting storybook data...
+[17:56:49.923] [DEBUG] Getting Storybook info...
+[17:56:49.924] [DEBUG] Loading main config...
+[17:56:49.970] [DEBUG] Getting stories paths...
+[17:56:49.984] [DEBUG] Getting package manager...
+[17:56:50.182] [DEBUG] Getting Storybook version...
+[17:56:50.182] [INFO] 🔎 checking possible migrations..
+[17:56:50.191] [DEBUG] Running eslintPlugin migration checks
+[17:56:50.194] [DEBUG] End of eslintPlugin migration checks
+[17:56:50.194] [DEBUG] Running addon-mdx-gfm-remove migration checks
+[17:56:50.194] [DEBUG] End of addon-mdx-gfm-remove migration checks
+[17:56:50.194] [DEBUG] Running addon-storysource-code-panel migration checks
+[17:56:50.194] [DEBUG] End of addon-storysource-code-panel migration checks
+[17:56:50.194] [DEBUG] Running initial-globals migration checks
+[17:56:50.203] [DEBUG] End of initial-globals migration checks
+[17:56:50.203] [DEBUG] Running addon-a11y-addon-test migration checks
+[17:56:50.203] [DEBUG] End of addon-a11y-addon-test migration checks
+[17:56:50.203] [DEBUG] Running consolidated-imports migration checks
+[17:56:50.203] [DEBUG] End of consolidated-imports migration checks
+[17:56:50.203] [DEBUG] Running addon-experimental-test migration checks
+[17:56:50.203] [DEBUG] Getting installed version for @storybook/experimental-addon-test...
+[17:56:51.141] [DEBUG] End of addon-experimental-test migration checks
+[17:56:51.141] [DEBUG] Running rnstorybook-config migration checks
+[17:56:51.141] [DEBUG] End of rnstorybook-config migration checks
+[17:56:51.141] [DEBUG] Running remove-addon-interactions migration checks
+[17:56:51.141] [DEBUG] End of remove-addon-interactions migration checks
+[17:56:51.141] [DEBUG] Running renderer-to-framework migration checks
+[17:56:51.142] [DEBUG] End of renderer-to-framework migration checks
+[17:56:51.142] [DEBUG] Running remove-essential-addons migration checks
+[17:56:51.142] [DEBUG] End of remove-essential-addons migration checks
+[17:56:51.142] [DEBUG] Running addon-a11y-parameters migration checks
+[17:56:51.142] [DEBUG] End of addon-a11y-parameters migration checks
+[17:56:51.142] [DEBUG] Running remove-docs-autodocs migration checks
+[17:56:51.149] [DEBUG] End of remove-docs-autodocs migration checks
+[17:56:51.149] [DEBUG] Running wrap-require migration checks
+[17:56:51.153] [DEBUG] End of wrap-require migration checks
+[17:56:51.153] [INFO] 
+[17:56:51.159] [INFO] If you'd like to run the migrations again, you can do so by running 'npx storybook automigrate'
+
+The automigrations try to migrate common patterns in your project, but might not contain everything needed to migrate to the latest version of Storybook.
+
+Please check the changelog and migration guide for manual migrations and more information: https://storybook.js.org/docs/migration-guide
+And reach out on Discord if you need help: https://discord.gg/storybook
+[17:56:51.159] [INFO] No migrations were applicable to your project
+[17:56:51.164] [INFO] If you'd like to run the migrations again, you can do so by running 'npx storybook automigrate'
+
+The automigrations try to migrate common patterns in your project, but might not contain everything needed to migrate to the latest version of Storybook.
+
+Please check the changelog and migration guide for manual migrations and more information: https://storybook.js.org/docs/migration-guide
+And reach out on Discord if you need help: https://discord.gg/storybook
+[17:56:51.171] [INFO] 
+[17:56:51.176] [INFO] Checking the health of your Storybook..
+[17:56:51.182] [DEBUG] Getting Storybook info...
+[17:56:51.182] [DEBUG] Loading main config...
+[17:56:51.187] [DEBUG] Getting stories paths...
+[17:56:51.187] [DEBUG] Getting package manager...
+[17:56:51.187] [DEBUG] Getting Storybook version...
+[17:56:52.110] [WARN] .storybook: 1 issue found
+[17:56:52.115] [INFO] Attention: There seems to be a mismatch between your Storybook package versions. This can result in a broken Storybook installation.
+
+The version of your storybook core packages should align with 9.1.1 (from the @storybook/react-vite package) or higher.
+
+Based on your lockfile, these dependencies should be aligned:
+
+storybook: 7.6.20
+
+You can run npx storybook@latest upgrade to upgrade all of your Storybook packages to the latest version.
+
+Alternatively you can try manually changing the versions to match in your package.json. We also recommend regenerating your lockfile, or running the following command to possibly deduplicate your Storybook package versions: npm dedupe
+[17:56:52.115] [INFO] Mismatching Versions
+[17:56:52.120] [INFO] Attention: There seems to be a mismatch between your Storybook package versions. This can result in a broken Storybook installation.
+
+The version of your storybook core packages should align with 9.1.1 (from the @storybook/react-vite package) or higher.
+
+Based on your lockfile, these dependencies should be aligned:
+
+storybook: 7.6.20
+
+You can run npx storybook@latest upgrade to upgrade all of your Storybook packages to the latest version.
+
+Alternatively you can try manually changing the versions to match in your package.json. We also recommend regenerating your lockfile, or running the following command to possibly deduplicate your Storybook package versions: npm dedupe
+[17:56:52.126] [INFO] Storybook doctor is complete!
+[17:56:52.131] [INFO] You can always recheck the health of your project(s) by running:
+npx storybook doctor

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { INITIAL_VALUE, ReactSVGPanZoom, TOOL_AUTO } from 'react-svg-pan-zoom';
-import { precisionRound } from 'Utils/numbers';
+import { precisionRound } from './utils/numbers';
 
 const SvgViewer = ({
   height = 500,
@@ -20,7 +20,7 @@ const SvgViewer = ({
   const scaleFactorMax = 1.25;
 
   useEffect(() => {
-    Viewer.current.pan(...startAt);
+    Viewer?.current?.pan(...startAt);
   }, []);
 
   const lockToBoundaries = v => {

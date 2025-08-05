@@ -1,8 +1,8 @@
 import React from 'react';
 import { ThemeProvider } from 'styled-components';
-import { generatePreviousRound } from 'Core/match-functions';
-import { calculateSVGDimensions } from 'Core/calculate-svg-dimensions';
-import { MatchContextProvider } from 'Core/match-context';
+import { generatePreviousRound } from '../core/match-functions';
+import { calculateSVGDimensions } from '../core/calculate-svg-dimensions';
+import { MatchContextProvider } from '../core/match-context';
 
 import { DoubleElimLeaderboardProps, MatchType } from '../types';
 import { defaultStyle, getCalculatedStyles } from '../settings';
@@ -15,43 +15,43 @@ import RoundHeaders from './round-headers';
 import FinalGame from './final-game';
 import ExtraFinal from './extra-final';
 
-function findTheFinals(matches: { upper: MatchType[]; lower: MatchType[] }): {
+function findTheFinals(matches?: { upper: MatchType[]; lower: MatchType[] }): {
   convergingMatch: MatchType;
   finalsArray: MatchType[];
 } {
-  const isFinalInUpper = matches.upper.some(match => !match.nextMatchId);
-  const isFinalInLower = matches.lower.some(match => !match.nextMatchId);
+  const isFinalInUpper = matches?.upper.some(match => !match.nextMatchId);
+  const isFinalInLower = matches?.lower.some(match => !match.nextMatchId);
   let convergingMatch;
   let finalsArray;
 
   if (isFinalInLower) {
-    const lastUpper = matches.upper.find(match => {
-      const hasNextMatchInUpper = matches.upper.some(
+    const lastUpper = matches?.upper.find(match => {
+      const hasNextMatchInUpper = matches?.upper.some(
         m => m.id === match.nextMatchId
       );
       return !hasNextMatchInUpper;
     });
-    convergingMatch = matches.lower.find(
-      match => match.id === lastUpper.nextMatchId
+    convergingMatch = matches?.lower.find(
+      match => match.id === lastUpper?.nextMatchId
     );
     finalsArray = [
       convergingMatch,
-      matches.lower.find(m => m.id === convergingMatch.nextMatchId),
+      matches?.lower.find(m => m.id === convergingMatch.nextMatchId),
     ].filter(m => m?.id);
   }
   if (isFinalInUpper) {
-    const lastLower = matches.lower.find(match => {
-      const hasNextMatchInLower = matches.lower.some(
+    const lastLower = matches?.lower.find(match => {
+      const hasNextMatchInLower = matches?.lower.some(
         m => m.id === match.nextMatchId
       );
       return !hasNextMatchInLower;
     });
-    convergingMatch = matches.upper.find(
-      match => match.id === lastLower.nextMatchId
+    convergingMatch = matches?.upper.find(
+      match => match.id === lastLower?.nextMatchId
     );
     finalsArray = [
       convergingMatch,
-      matches.upper.find(m => m.id === convergingMatch.nextMatchId),
+      matches?.upper.find(m => m.id === convergingMatch.nextMatchId),
     ].filter(m => m?.id);
   }
 
@@ -118,8 +118,14 @@ const DoubleEliminationBracket = ({
       : [];
   };
 
-  const upperColumns = generate2DBracketArray(convergingMatch, matches.upper);
-  const lowerColumns = generate2DBracketArray(convergingMatch, matches.lower);
+  const upperColumns = generate2DBracketArray(
+    convergingMatch,
+    matches?.upper ?? []
+  );
+  const lowerColumns = generate2DBracketArray(
+    convergingMatch,
+    matches?.lower ?? []
+  );
   // [
   //   [ First column ]
   //   [ 2nd column ]
@@ -128,7 +134,9 @@ const DoubleEliminationBracket = ({
   // ]
 
   const totalNumOfRounds =
-    lowerColumns.length + 1 + (hasMultipleFinals && finalsArray.length - 1);
+    lowerColumns?.length +
+    1 +
+    (!!hasMultipleFinals ? finalsArray.length - 1 : 0);
   const upperBracketDimensions = calculateSVGDimensions(
     upperColumns[0].length,
     upperColumns.length,

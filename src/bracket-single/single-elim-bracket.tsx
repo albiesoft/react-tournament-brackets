@@ -1,11 +1,11 @@
 import React from 'react';
 import { ThemeProvider } from 'styled-components';
-import { sortAlphanumerically } from 'Utils/string';
-import { calculateSVGDimensions } from 'Core/calculate-svg-dimensions';
-import { MatchContextProvider } from 'Core/match-context';
-import MatchWrapper from 'Core/match-wrapper';
-import RoundHeader from 'Components/round-header';
-import { getPreviousMatches } from 'Core/match-functions';
+import { sortAlphanumerically } from '../utils/string';
+import { calculateSVGDimensions } from '../core/calculate-svg-dimensions';
+import { MatchContextProvider } from '../core/match-context';
+import MatchWrapper from '../core/match-wrapper';
+import RoundHeader from '../components/round-header';
+import { getPreviousMatches } from '../core/match-functions';
 import { MatchType, SingleElimLeaderboardProps } from '../types';
 import { defaultStyle, getCalculatedStyles } from '../settings';
 import { calculatePositionOfMatch } from './calculate-match-position';
@@ -41,14 +41,14 @@ const SingleEliminationBracket = ({
   const { roundHeader, columnWidth, canvasPadding, rowHeight, width } =
     getCalculatedStyles(style);
 
-  const lastGame = matches.find(match => !match.nextMatchId);
+  const lastGame = matches?.find(match => !match.nextMatchId);
 
   const generateColumn = (matchesColumn: MatchType[]): MatchType[][] => {
     const previousMatchesColumn = matchesColumn.reduce<MatchType[]>(
       (result, match) => {
         return [
           ...result,
-          ...matches
+          ...(matches ?? [])
             .filter(m => m.nextMatchId === match.id)
             .sort((a, b) => sortAlphanumerically(a.name, b.name)),
         ];
@@ -66,7 +66,7 @@ const SingleEliminationBracket = ({
       ? [...generateColumn([final]), [final]].filter(arr => arr.length > 0)
       : [];
   };
-  const columns = generate2DBracketArray(lastGame);
+  const columns = generate2DBracketArray(lastGame as MatchType);
   // [
   //   [ First column ]
   //   [ 2nd column ]
@@ -119,14 +119,14 @@ const SingleEliminationBracket = ({
                     );
                   return (
                     <g key={x + y}>
-                      {roundHeader.isShown && (
+                      {!!roundHeader?.isShown && (
                         <RoundHeader
                           x={x}
                           roundHeader={roundHeader}
-                          canvasPadding={canvasPadding}
-                          width={width}
+                          canvasPadding={canvasPadding ?? 0}
+                          width={width as number}
                           numOfRounds={columns.length}
-                          tournamentRoundText={match.tournamentRoundText}
+                          tournamentRoundText={`${match?.tournamentRoundText}`}
                           columnIndex={columnIndex}
                         />
                       )}
@@ -151,8 +151,9 @@ const SingleEliminationBracket = ({
                           x={x}
                           y={
                             y +
-                            (roundHeader.isShown
-                              ? roundHeader.height + roundHeader.marginBottom
+                            (roundHeader?.isShown
+                              ? (roundHeader?.height ?? 0) +
+                                (roundHeader?.marginBottom ?? 0)
                               : 0)
                           }
                           rowIndex={rowIndex}
