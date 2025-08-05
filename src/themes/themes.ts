@@ -4,7 +4,6 @@ import { ThemeType } from '../types';
 const defaultTheme: ThemeType = {
   fontFamily: '"Roboto", "Arial", "Helvetica", "sans-serif"',
   transitionTimingFunction: 'cubic-bezier(0, 0.92, 0.77, 0.99)',
-
   disabledColor: '#5D6371',
   roundHeaders: {
     background: '#2F3648',

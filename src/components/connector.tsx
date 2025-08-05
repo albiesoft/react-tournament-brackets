@@ -1,5 +1,5 @@
-import useMatchHighlightContext from 'Hooks/use-match-highlight';
 import React from 'react';
+import useMatchHighlightContext from '../hooks/use-match-highlight';
 import { getCalculatedStyles } from '../settings';
 
 const Connector = ({
@@ -8,39 +8,45 @@ const Connector = ({
   previousTopMatchPosition = null,
   currentMatchPosition,
   style,
-}) => {
+}: any) => {
   const {
     boxHeight,
     connectorColor,
     roundHeader,
     roundSeparatorWidth,
     lineInfo,
-    horizontalOffset,
+    horizontalOffset = 0,
     connectorColorHighlight,
     width,
   } = getCalculatedStyles(style);
 
   const pathInfo = multiplier => {
-    const middlePointOfMatchComponent = boxHeight / 2;
-    const previousMatch =
+    const middlePointOfMatchComponent = (boxHeight as number) / 2;
+    const previousMatch: any =
       multiplier > 0 ? previousBottomMatchPosition : previousTopMatchPosition;
     const startPoint = `${
-      currentMatchPosition.x - horizontalOffset - lineInfo.separation
+      currentMatchPosition.x - horizontalOffset - (lineInfo?.separation ?? 0)
     } ${
       currentMatchPosition.y +
-      lineInfo.homeVisitorSpread * multiplier +
+      (lineInfo?.homeVisitorSpread ?? 0) * multiplier +
       middlePointOfMatchComponent +
-      (roundHeader.isShown ? roundHeader.height + roundHeader.marginBottom : 0)
+      (!!roundHeader?.isShown
+        ? (roundHeader?.height ?? 0) + (roundHeader?.marginBottom ?? 0)
+        : 0)
     }`;
     const horizontalWidthLeft =
-      currentMatchPosition.x - roundSeparatorWidth / 2 - horizontalOffset;
+      currentMatchPosition.x -
+      (roundSeparatorWidth ?? 0) / 2 -
+      horizontalOffset;
     const isPreviousMatchOnSameYLevel =
-      Math.abs(currentMatchPosition.y - previousMatch.y) < 1;
+      Math.abs(currentMatchPosition.y - (previousMatch?.y ?? 0)) < 1;
 
     const verticalHeight =
-      previousMatch.y +
+      (previousMatch?.y ?? 0) +
       middlePointOfMatchComponent +
-      (roundHeader.isShown ? roundHeader.height + roundHeader.marginBottom : 0);
+      (!!roundHeader?.isShown
+        ? (roundHeader?.height ?? 0) + (roundHeader?.marginBottom ?? 0)
+        : 0);
     const horizontalWidthRight = previousMatch.x + width;
 
     if (isPreviousMatchOnSameYLevel) {

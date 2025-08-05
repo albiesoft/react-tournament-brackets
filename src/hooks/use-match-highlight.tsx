@@ -1,7 +1,11 @@
-import { useContext } from 'react';
-import { matchContext } from 'Core/match-context';
+import React, { useContext } from 'react';
+import { matchContext } from '../core/match-context';
 
-const useMatchHighlightContext = ({ bracketSnippet = null }) => {
+const useMatchHighlightContext = ({
+  bracketSnippet = null,
+}: {
+  bracketSnippet: any;
+}) => {
   const {
     state: { hoveredPartyId },
   } = useContext(matchContext);

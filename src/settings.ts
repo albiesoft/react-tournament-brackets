@@ -31,8 +31,15 @@ export const defaultStyle: OptionsType = {
 export const getCalculatedStyles = (
   style = defaultStyle
 ): ComputedOptionsType => {
-  const { boxHeight, width, spaceBetweenColumns, spaceBetweenRows } = style;
-  const columnWidth = width + spaceBetweenColumns;
-  const rowHeight = boxHeight + spaceBetweenRows;
+  // Defaults
+  const {
+    boxHeight = defaultStyle.boxHeight,
+    width = defaultStyle.width,
+    spaceBetweenColumns = defaultStyle.spaceBetweenColumns,
+    spaceBetweenRows = defaultStyle.spaceBetweenRows,
+  } = style;
+  const columnWidth = (width as number) + (spaceBetweenColumns as number);
+  const rowHeight = (boxHeight as number) + (spaceBetweenRows as number);
+
   return { ...style, rowHeight, columnWidth };
 };

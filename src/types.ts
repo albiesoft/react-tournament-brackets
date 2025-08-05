@@ -41,19 +41,12 @@ export type MatchType = {
 
 export type OptionsType = {
   width?: number;
-
   boxHeight?: number;
-
   canvasPadding?: number;
-
   spaceBetweenColumns?: number;
-
   spaceBetweenRows?: number;
-
   connectorColor?: string;
-
   connectorColorHighlight?: string;
-
   roundHeader?: {
     isShown?: boolean;
     height?: number;
@@ -67,18 +60,13 @@ export type OptionsType = {
       roundsTotalNumber: number
     ) => string | undefined;
   };
-
   roundSeparatorWidth?: number;
-
   lineInfo?: {
     separation?: number;
     homeVisitorSpread?: number;
   };
-
   horizontalOffset?: number;
-
   wonBywalkOverText?: string;
-
   lostByNoShowText?: string;
 };
 
@@ -201,7 +189,7 @@ export type CommonTreeProps = {
 };
 
 export type BracketLeaderboardProps = CommonTreeProps & {
-  matchComponent: (props: MatchComponentProps) => JSX.Element;
+  matchComponent?: (props: MatchComponentProps) => JSX.Element;
 
   currentRound?: string;
 
@@ -215,9 +203,9 @@ export type BracketLeaderboardProps = CommonTreeProps & {
 };
 
 export type SingleElimLeaderboardProps = BracketLeaderboardProps & {
-  matches: MatchType[];
+  matches?: MatchType[];
 };
 
 export type DoubleElimLeaderboardProps = BracketLeaderboardProps & {
-  matches: { upper: MatchType[]; lower: MatchType[] };
+  matches?: { upper: MatchType[]; lower: MatchType[] };
 };
